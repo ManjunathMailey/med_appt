@@ -1,0 +1,52 @@
+import React, { useState } from "react";
+
+const AppointmentFormIC = ({ doctorName, doctorSpeciality, onSubmit }) => {
+  const [name, setName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    if (onSubmit) {
+      onSubmit({ name, phoneNumber });
+    }
+    setName("");
+    setPhoneNumber("");
+  };
+
+  return (
+    <form onSubmit={handleFormSubmit} className="appointment-form">
+      <h3>Instant Consultation with {doctorName}</h3>
+      <p>{doctorSpeciality}</p>
+
+      <div className="form-group">
+        <label htmlFor="name">Name:</label>
+        <input
+          type="text"
+          id="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+          placeholder="Enter your full name"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="phoneNumber">Phone Number:</label>
+        <input
+          type="tel"
+          id="phoneNumber"
+          value={phoneNumber}
+          onChange={(e) => setPhoneNumber(e.target.value)}
+          required
+          placeholder="Enter your phone number"
+        />
+      </div>
+
+      <button type="submit" className="btn btn-primary">
+        Book Now
+      </button>
+    </form>
+  );
+};
+
+export default AppointmentFormIC;
